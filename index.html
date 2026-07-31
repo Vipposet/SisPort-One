@@ -28,11 +28,69 @@
             background-color: var(--bg);
             color: var(--text);
             padding: 20px;
+            position: relative;
         }
+
+        /* Menu Hambúrguer */
+        .menu-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .hamburger-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 0;
+            width: auto;
+            margin: 0;
+        }
+
+        .hamburger-btn:hover {
+            opacity: 0.8;
+        }
+
+        .dropdown-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dropdown-content a {
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        /* Fim Menu Hambúrguer */
 
         header {
             text-align: center;
             margin-bottom: 30px;
+            padding-top: 10px;
         }
 
         header h1 {
@@ -165,6 +223,26 @@
             text-transform: capitalize;
         }
 
+        /* Filtros de Pesquisa - Gestão */
+        .filtros-gestao {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .filtros-gestao input, .filtros-gestao select {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .filtros-gestao {
+                flex-direction: column;
+            }
+        }
+
         /* Classe principal para esconder elementos */
         .escondido { display: none !important; }
 
@@ -184,6 +262,14 @@
 </head>
 <body>
 
+    <!-- Menu Hambúrguer -->
+    <div class="menu-container">
+        <button class="hamburger-btn" onclick="toggleMenu()">☰</button>
+        <div id="dropdown-menu" class="dropdown-content escondido">
+            <a href="#" onclick="abrirMenuLogin()">Login de Administrador</a>
+        </div>
+    </div>
+
     <header>
         <h1>SisPort</h1>
         <p>Sistema Digital Integrado de Controle de Fluxo e Solicitações</p>
@@ -192,12 +278,10 @@
     <div class="container">
         
         <div class="panel" id="tela-menu">
-            <h2>Selecione seu Perfil</h2>
             <div class="menu-inicial">
                 <button id="btn-ver-status" class="btn-info escondido" onclick="abrirStatus()">Ver Status do Pedido Atual</button>
-                
                 <button onclick="abrirFormulario()">Fazer Nova Solicitação</button>
-                <button class="btn-outline" onclick="abrirLogin()" style="border-color: var(--primary); color: var(--primary);">Acesso da Gestão (Login)</button>
+                <button class="btn-outline" onclick="mostrarAjuda()">Ajuda</button>
             </div>
         </div>
 
@@ -265,6 +349,19 @@
 
         <div class="panel panel-large gestao-painel escondido">
             <h2>Relatório em Tempo Real (Categorizado)</h2>
+            
+            <div class="filtros-gestao">
+                <input type="text" id="filtro-nome" placeholder="Pesquisar por nome..." oninput="atualizarTelasGestao()">
+                <select id="filtro-status" onchange="atualizarTelasGestao()">
+                    <option value="">Todos os Status</option>
+                    <option value="PENDENTE">Pendente</option>
+                    <option value="APROVADO">Aprovado</option>
+                    <option value="AUSENTE">Ausente</option>
+                    <option value="CONCLUIDO">Concluído</option>
+                    <option value="REJEITADO">Rejeitado</option>
+                </select>
+            </div>
+
             <div id="lista-historico"></div>
         </div>
 
@@ -310,9 +407,26 @@
         if (telaAtual === "status") renderizarTelaStatus();
     });
 
+    // ================= CONTROLES DO MENU HAMBÚRGUER =================
+    
+    window.toggleMenu = function() {
+        document.getElementById('dropdown-menu').classList.toggle('escondido');
+    }
+
+    window.mostrarAjuda = function() {
+        alert("SisPort - Ajuda\n\n- Para solicitar saída, clique em 'Fazer Nova Solicitação'.\n- Para acompanhar seu pedido, clique em 'Ver Status'.\n- Gestores e RH devem acessar 'Login de Administrador' pelo menu superior esquerdo para aprovar e verificar o painel.");
+    }
+
+    window.abrirMenuLogin = function() {
+        document.getElementById('dropdown-menu').classList.add('escondido');
+        abrirLogin();
+    }
+
+
     // ================= NAVEGAÇÃO DE TELAS =================
     
     function esconderTudo() {
+        document.getElementById('dropdown-menu').classList.add('escondido'); // Garante que o menu hambúrguer fecha
         document.getElementById('tela-menu').classList.add('escondido');
         document.getElementById('tela-formulario').classList.add('escondido');
         document.getElementById('tela-status').classList.add('escondido');
@@ -483,10 +597,15 @@
         }
     };
 
-    function atualizarTelasGestao() {
+    // ================= ATUALIZAÇÃO DA TELA (EXPANDIDA COM FILTROS) =================
+    window.atualizarTelasGestao = function() {
         const listaRh = document.getElementById('lista-rh');
         const listaPortaria = document.getElementById('lista-portaria');
         const listaHistorico = document.getElementById('lista-historico');
+
+        // Pega valores dos filtros no painel de relatórios
+        const termoNome = document.getElementById('filtro-nome') ? document.getElementById('filtro-nome').value.toLowerCase() : '';
+        const termoStatus = document.getElementById('filtro-status') ? document.getElementById('filtro-status').value : '';
 
         listaRh.innerHTML = '';
         listaPortaria.innerHTML = '';
@@ -496,6 +615,7 @@
 
         const solicitacoesReversas = [...solicitacoes].reverse();
 
+        // 1. Gera Blocos RH e Portaria (Não são afetados pelo filtro visual da tabela final)
         solicitacoesReversas.forEach(s => {
             if (s.status === 'PENDENTE') {
                 rhVazio = false;
@@ -529,12 +649,22 @@
             }
         });
 
-        // Histórico Dinâmico (Lida com qualquer motivo digitado)
+        if (rhVazio) listaRh.innerHTML = '<p style="font-size: 0.9em; color: #666;">Nenhuma solicitação pendente.</p>';
+        if (portariaVazia) listaPortaria.innerHTML = '<p style="font-size: 0.9em; color: #666;">Aguardando liberações...</p>';
+
+
+        // 2. Histórico Dinâmico e Filtrado
+        const solicitacoesFiltradas = solicitacoesReversas.filter(s => {
+            const bateNome = s.nome.toLowerCase().includes(termoNome);
+            const bateStatus = termoStatus === "" || s.status === termoStatus;
+            return bateNome && bateStatus;
+        });
+
         let historicoHTML = '';
-        const motivosUsados = [...new Set(solicitacoesReversas.map(s => s.motivo))]; // Pega motivos únicos
+        const motivosUsados = [...new Set(solicitacoesFiltradas.map(s => s.motivo))]; 
 
         motivosUsados.forEach(motivoCategoria => {
-            const itens = solicitacoesReversas.filter(s => s.motivo === motivoCategoria);
+            const itens = solicitacoesFiltradas.filter(s => s.motivo === motivoCategoria);
             
             if (itens.length > 0) {
                 historicoHTML += `<h3 class="categoria-titulo">${motivoCategoria}</h3>`;
@@ -565,9 +695,7 @@
             }
         });
 
-        listaHistorico.innerHTML = motivosUsados.length > 0 ? historicoHTML : '<p style="font-size: 0.9em; color: #666;">Sem movimentações.</p>';
-        if (rhVazio) listaRh.innerHTML = '<p style="font-size: 0.9em; color: #666;">Nenhuma solicitação pendente.</p>';
-        if (portariaVazia) listaPortaria.innerHTML = '<p style="font-size: 0.9em; color: #666;">Aguardando liberações...</p>';
+        listaHistorico.innerHTML = motivosUsados.length > 0 ? historicoHTML : '<p style="font-size: 0.9em; color: #666;">Sem resultados correspondentes na busca.</p>';
     }
 </script>
 </body>
