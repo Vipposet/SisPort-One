@@ -378,11 +378,33 @@
             padding: 16px;
             font-size: 1.05em;
         }
+
+        /* Estilo da caixa de Contato */
+        .caixa-contato {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            width: 100%;
+            text-align: left;
+            margin-top: -5px; /* Puxa um pouco pra cima pra ficar perto do botão */
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .caixa-contato p {
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: var(--text-main);
+        }
+        
+        .caixa-contato p:last-child {
+            margin-bottom: 0;
+        }
     </style>
 </head>
 <body>
 
-    <!-- Menu Hambúrguer (Com ID para poder esconder) -->
+    <!-- Menu Hambúrguer (Com ID para poder esconder e capturar clique) -->
     <div class="menu-container" id="menu-hamburguer">
         <button class="hamburger-btn" onclick="toggleMenu()">☰</button>
         <div id="dropdown-menu" class="dropdown-content escondido">
@@ -402,6 +424,16 @@
                 <button id="btn-ver-status" class="btn-info escondido" onclick="abrirStatus()">Ver Status do Pedido Atual</button>
                 <button onclick="abrirFormulario()">Fazer Nova Solicitação</button>
                 <button class="btn-outline" onclick="mostrarAjuda()">Central de Ajuda</button>
+                
+                <!-- Botão Contate-nos -->
+                <button class="btn-outline" onclick="toggleContato()">Contate-nos</button>
+                
+                <!-- Caixa de Informações de Contato (Escondida por padrão) -->
+                <div id="info-contato" class="caixa-contato escondido">
+                    <p>📧 <strong>Email:</strong> suporte@sisportficticio.com.br</p>
+                    <p>📞 <strong>Ligação:</strong> (11) 4002-8922</p>
+                    <p>💬 <strong>WhatsApp:</strong> (11) 91234-5678</p>
+                </div>
             </div>
         </div>
 
@@ -475,7 +507,7 @@
                     <option value="">Todos os Status</option>
                     <option value="PENDENTE">Pendente</option>
                     <option value="APROVADO">Aprovado</option>
-                    <option value="AUSENTE">Ausente</option>
+                    <option value="AUSENTE">Ausente (Na rua)</option>
                     <option value="CONCLUIDO">Concluído</option>
                     <option value="REJEITADO">Rejeitado</option>
                 </select>
@@ -525,12 +557,32 @@
         if (telaAtual === "status") renderizarTelaStatus();
     });
 
+    // ================ SISTEMA DE MENU E CLIQUES ================
+
     window.toggleMenu = function() {
         document.getElementById('dropdown-menu').classList.toggle('escondido');
     }
+    
+    // NOVIDADE: Fechar menu se clicar fora dele
+    document.addEventListener('click', function(event) {
+        const menuContainer = document.getElementById('menu-hamburguer');
+        const dropdownMenu = document.getElementById('dropdown-menu');
+        
+        // Verifica se clicou fora da área do menu hambúrguer inteira
+        if (menuContainer && !menuContainer.contains(event.target)) {
+            if (!dropdownMenu.classList.contains('escondido')) {
+                dropdownMenu.classList.add('escondido');
+            }
+        }
+    });
 
     window.mostrarAjuda = function() {
         alert("SisPort - Central de Ajuda\n\n• Para solicitar saída, clique em 'Fazer Nova Solicitação'.\n• Para acompanhar seu pedido, clique em 'Ver Status'.\n• Gestores e RH devem acessar 'Login de Administrador' no menu (☰) superior para gerenciar o painel.");
+    }
+    
+    // NOVIDADE: Abre a aba de contato
+    window.toggleContato = function() {
+        document.getElementById('info-contato').classList.toggle('escondido');
     }
 
     window.abrirMenuLogin = function() {
@@ -547,6 +599,9 @@
         
         document.getElementById('dropdown-menu').classList.add('escondido');
         document.getElementById('menu-hamburguer').classList.add('escondido');
+        
+        // Garante que a aba de contato esconda ao mudar de tela
+        document.getElementById('info-contato').classList.add('escondido');
     }
 
     window.voltarMenu = function() {
@@ -590,6 +645,8 @@
             document.getElementById('btn-ver-status').classList.add('escondido');
         }
     }
+    
+    // ================ FUNÇÕES DE DADOS E LÓGICA ================
     
     window.fazerLogin = function() {
         const senhaDigitada = document.getElementById('senha').value;
