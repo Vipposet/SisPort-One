@@ -4,121 +4,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SisPort - Gestão de Fluxo Portaria-RH</title>
+    <!-- Adicionando uma fonte moderna (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --primary: #0056b3;
-            --bg: #f4f7f6;
-            --card-bg: #ffffff;
-            --text: #333;
-            --border: #ddd;
-            --success: #28a745;
-            --warning: #ffc107;
-            --danger: #dc3545;
-            --info: #17a2b8;
+            /* Paleta de cores moderna */
+            --primary: #4F46E5; /* Indigo moderno */
+            --primary-hover: #4338CA;
+            --bg: #F3F4F6; /* Cinza bem claro para o fundo */
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            
+            /* Cores de Status Suaves */
+            --success-bg: #DEF7EC;
+            --success-text: #03543F;
+            --warning-bg: #FEF3C7;
+            --warning-text: #92400E;
+            --danger-bg: #FDE8E8;
+            --danger-text: #9B1C1C;
+            --info-bg: #E1EFFE;
+            --info-text: #1E429F;
+            --gray-bg: #F3F4F6;
+            --gray-text: #374151;
+
+            /* Design System */
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.2s ease-in-out;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
             background-color: var(--bg);
-            color: var(--text);
+            color: var(--text-main);
             padding: 20px;
             position: relative;
+            min-height: 100vh;
         }
 
         /* Menu Hambúrguer */
         .menu-container {
             position: absolute;
-            top: 20px;
-            left: 20px;
+            top: 25px;
+            left: 25px;
             z-index: 1000;
         }
 
         .hamburger-btn {
-            background: none;
-            border: none;
-            font-size: 28px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 24px;
             cursor: pointer;
-            color: var(--primary);
-            padding: 0;
+            color: var(--text-main);
+            padding: 5px 12px;
             width: auto;
             margin: 0;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
         }
 
         .hamburger-btn:hover {
-            opacity: 0.8;
+            color: var(--primary);
+            box-shadow: var(--shadow-hover);
         }
 
         .dropdown-content {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 4px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
             position: absolute;
-            top: 40px;
+            top: 50px;
             left: 0;
-            width: 220px;
+            width: 240px;
             display: flex;
             flex-direction: column;
+            overflow: hidden;
+            animation: fadeIn 0.2s ease-out;
         }
 
         .dropdown-content a {
-            padding: 12px 15px;
+            padding: 14px 20px;
             text-decoration: none;
-            color: var(--text);
+            color: var(--text-main);
             border-bottom: 1px solid var(--border);
             font-size: 0.95em;
             font-weight: 500;
+            transition: var(--transition);
         }
 
         .dropdown-content a:hover {
-            background: var(--bg);
-            color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+            padding-left: 25px;
         }
 
         .dropdown-content a:last-child {
             border-bottom: none;
         }
 
-        /* Fim Menu Hambúrguer */
-
+        /* Header */
         header {
             text-align: center;
-            margin-bottom: 30px;
-            padding-top: 10px;
+            margin-bottom: 40px;
+            padding-top: 20px;
         }
 
         header h1 {
             color: var(--primary);
+            font-size: 2.2em;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         header p {
-            color: #666;
-            font-size: 0.9em;
+            color: var(--text-muted);
+            font-size: 0.95em;
+            margin-top: 5px;
         }
 
+        /* Layout Principal */
         .container {
             display: flex;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 25px;
             justify-content: center;
             max-width: 1200px;
             margin: 0 auto;
         }
 
+        /* Painéis (Cards) */
         .panel {
             background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 20px;
+            border: none;
+            border-radius: var(--radius);
+            padding: 25px;
             width: 100%;
-            max-width: 350px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 380px;
+            box-shadow: var(--shadow);
+            animation: slideUp 0.4s ease-out;
         }
 
         .panel-large {
@@ -126,124 +161,209 @@
         }
 
         .panel h2 {
-            font-size: 1.2em;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--primary);
-            color: var(--primary);
+            font-size: 1.25em;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--bg);
+            color: var(--text-main);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-weight: 600;
         }
 
+        /* Formulários */
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
+            margin-bottom: 8px;
+            font-weight: 600;
             font-size: 0.9em;
+            color: var(--text-main);
         }
 
         .form-group input, .form-group select {
             width: 100%;
-            padding: 8px;
+            padding: 12px 15px;
+            background-color: #F9FAFB;
             border: 1px solid var(--border);
-            border-radius: 4px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            color: var(--text-main);
+            transition: var(--transition);
         }
 
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+            background-color: var(--card-bg);
+        }
+
+        /* Botões */
         button {
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 10px 15px;
-            border-radius: 4px;
+            padding: 12px 20px;
+            border-radius: 8px;
             cursor: pointer;
             width: 100%;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 1em;
             margin-bottom: 10px;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         button:hover {
-            opacity: 0.9;
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
         }
 
         .btn-small {
             width: auto;
-            padding: 5px 10px;
-            font-size: 0.8em;
-            margin-top: 5px;
-            margin-right: 5px;
+            padding: 8px 14px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            margin-right: 8px;
             margin-bottom: 0;
+            display: inline-block;
         }
         
         .btn-outline {
             background-color: transparent;
-            color: var(--text);
-            border: 1px solid var(--border);
+            color: var(--primary);
+            border: 2px solid var(--primary);
         }
 
-        .btn-info { background-color: var(--info); }
-        .btn-approve { background-color: var(--success); }
-        .btn-reject { background-color: var(--danger); }
-        .btn-action { background-color: var(--warning); color: #000; }
-        .btn-voltar { background-color: #6c757d; font-size: 0.8em; padding: 5px 10px; width: auto; margin-bottom: 0; }
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
 
-        .card-item {
-            background: #f9f9f9;
+        /* Cores Específicas de Botões */
+        .btn-info { background-color: #3B82F6; }
+        .btn-info:hover { background-color: #2563EB; }
+        
+        .btn-approve { background-color: #10B981; }
+        .btn-approve:hover { background-color: #059669; }
+        
+        .btn-reject { background-color: #EF4444; }
+        .btn-reject:hover { background-color: #DC2626; }
+        
+        .btn-action { background-color: #F59E0B; color: white; }
+        .btn-action:hover { background-color: #D97706; }
+        
+        .btn-voltar { 
+            background-color: var(--bg); 
+            color: var(--text-muted); 
+            font-size: 0.8em; 
+            padding: 6px 12px; 
+            width: auto; 
+            margin-bottom: 0; 
             border: 1px solid var(--border);
-            padding: 10px;
-            border-radius: 4px;
-            margin-bottom: 10px;
-            font-size: 0.9em;
+        }
+        .btn-voltar:hover {
+            background-color: #E5E7EB;
+            color: var(--text-main);
+        }
+
+        /* Itens das Listas e Status */
+        .card-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            transition: var(--transition);
+        }
+
+        .card-item:hover {
+            border-color: #D1D5DB;
+            box-shadow: var(--shadow);
         }
 
         .status {
-            font-weight: bold;
+            font-weight: 600;
             font-size: 0.8em;
-            padding: 2px 5px;
-            border-radius: 3px;
+            padding: 4px 10px;
+            border-radius: 20px; /* Estilo Pílula */
+            display: inline-block;
+            margin-top: 5px;
+            letter-spacing: 0.3px;
         }
 
-        .status-pendente { background: #ffeeba; color: #856404; }
-        .status-aprovado { background: #d4edda; color: #155724; }
-        .status-ausente { background: #f8d7da; color: #721c24; }
-        .status-concluido { background: #e2e3e5; color: #383d41; }
-        .status-rejeitado { background: #f8d7da; color: #721c24; }
+        .status-pendente { background: var(--warning-bg); color: var(--warning-text); }
+        .status-aprovado { background: var(--success-bg); color: var(--success-text); }
+        .status-ausente { background: var(--danger-bg); color: var(--danger-text); }
+        .status-concluido { background: var(--gray-bg); color: var(--gray-text); }
+        .status-rejeitado { background: var(--danger-bg); color: var(--danger-text); }
 
         .categoria-titulo {
-            margin-top: 20px;
-            margin-bottom: 10px;
-            font-size: 1.05em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
             color: var(--primary);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 5px;
+            font-weight: 600;
+            padding-left: 5px;
+            border-left: 4px solid var(--primary);
             text-transform: capitalize;
         }
 
         /* Filtros de Pesquisa - Gestão */
         .filtros-gestao {
             display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: #F9FAFB;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
         }
 
         .filtros-gestao input, .filtros-gestao select {
             flex: 1;
-            padding: 8px;
+            padding: 10px 15px;
             border: 1px solid var(--border);
-            border-radius: 4px;
+            border-radius: 6px;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .filtros-gestao input:focus, .filtros-gestao select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 600px) {
             .filtros-gestao {
                 flex-direction: column;
             }
+            header h1 { font-size: 1.8em; }
+            .menu-container { top: 15px; left: 15px; }
         }
 
-        /* Classe principal para esconder elementos */
+        /* Auxiliares */
         .escondido { display: none !important; }
 
         .menu-inicial {
@@ -255,15 +375,15 @@
         }
 
         .menu-inicial button {
-            padding: 15px;
-            font-size: 1.1em;
+            padding: 16px;
+            font-size: 1.05em;
         }
     </style>
 </head>
 <body>
 
-    <!-- Menu Hambúrguer -->
-    <div class="menu-container">
+    <!-- Menu Hambúrguer (Com ID para poder esconder) -->
+    <div class="menu-container" id="menu-hamburguer">
         <button class="hamburger-btn" onclick="toggleMenu()">☰</button>
         <div id="dropdown-menu" class="dropdown-content escondido">
             <a href="#" onclick="abrirMenuLogin()">Login de Administrador</a>
@@ -272,7 +392,7 @@
 
     <header>
         <h1>SisPort</h1>
-        <p>Sistema Digital Integrado de Controle de Fluxo e Solicitações</p>
+        <p>Sistema Digital Integrado de Controle de Fluxo</p>
     </header>
 
     <div class="container">
@@ -281,7 +401,7 @@
             <div class="menu-inicial">
                 <button id="btn-ver-status" class="btn-info escondido" onclick="abrirStatus()">Ver Status do Pedido Atual</button>
                 <button onclick="abrirFormulario()">Fazer Nova Solicitação</button>
-                <button class="btn-outline" onclick="mostrarAjuda()">Ajuda</button>
+                <button class="btn-outline" onclick="mostrarAjuda()">Central de Ajuda</button>
             </div>
         </div>
 
@@ -291,11 +411,11 @@
                 <button class="btn-voltar" onclick="voltarMenu()">Voltar</button>
             </h2>
             <div class="form-group">
-                <label for="nome">Nome do Colaborador:</label>
+                <label for="nome">Nome do Colaborador</label>
                 <input type="text" id="nome" placeholder="Ex: João Silva">
             </div>
             <div class="form-group">
-                <label for="motivo">Motivo da Saída:</label>
+                <label for="motivo">Motivo da Saída</label>
                 <select id="motivo" onchange="checarMotivoOutro()">
                     <option value="Consulta Médica">Consulta Médica</option>
                     <option value="Serviço Externo">Serviço Externo</option>
@@ -305,8 +425,8 @@
                 </select>
             </div>
             <div class="form-group escondido" id="div-motivo-outro">
-                <label for="motivo-outro">Especifique o Motivo:</label>
-                <input type="text" id="motivo-outro" placeholder="Digite o motivo aqui...">
+                <label for="motivo-outro">Especifique o Motivo</label>
+                <input type="text" id="motivo-outro" placeholder="Descreva brevemente...">
             </div>
             <button onclick="solicitarSaida()">Enviar Solicitação</button>
         </div>
@@ -316,11 +436,10 @@
                 Seu Status
                 <button class="btn-voltar" onclick="voltarMenu()">Início</button>
             </h2>
-            <div id="meu-status-detalhes" class="card-item" style="text-align: center; padding: 20px;">
-                </div>
+            <div id="meu-status-detalhes" class="card-item" style="text-align: center; padding: 30px 20px;">
+            </div>
             <button class="btn-outline" onclick="abrirFormulario()">Fazer Outra Solicitação</button>
         </div>
-
 
         <div class="panel escondido" id="tela-login">
             <h2>
@@ -328,16 +447,16 @@
                 <button class="btn-voltar" onclick="voltarMenu()">Voltar</button>
             </h2>
             <div class="form-group">
-                <label for="senha">Senha do Gestor:</label>
-                <input type="password" id="senha" placeholder="Digite a senha...">
+                <label for="senha">Senha do Gestor</label>
+                <input type="password" id="senha" placeholder="••••••••">
             </div>
-            <button onclick="fazerLogin()">Entrar</button>
+            <button onclick="fazerLogin()">Entrar no Sistema</button>
         </div>
 
         <div class="panel gestao-painel escondido">
             <h2>
                 RH (Aprovações)
-                <button class="btn-voltar" onclick="voltarMenu()" style="background: var(--danger);">Sair</button>
+                <button class="btn-voltar" onclick="voltarMenu()" style="color: var(--danger-text); border-color: var(--danger-bg); background: var(--danger-bg);">Sair</button>
             </h2>
             <div id="lista-rh"></div>
         </div>
@@ -348,10 +467,10 @@
         </div>
 
         <div class="panel panel-large gestao-painel escondido">
-            <h2>Relatório em Tempo Real (Categorizado)</h2>
+            <h2>Relatório em Tempo Real</h2>
             
             <div class="filtros-gestao">
-                <input type="text" id="filtro-nome" placeholder="Pesquisar por nome..." oninput="atualizarTelasGestao()">
+                <input type="text" id="filtro-nome" placeholder="🔍 Pesquisar por nome..." oninput="atualizarTelasGestao()">
                 <select id="filtro-status" onchange="atualizarTelasGestao()">
                     <option value="">Todos os Status</option>
                     <option value="PENDENTE">Pendente</option>
@@ -388,7 +507,6 @@
     let solicitacoes = [];
     const SENHA_ADMIN = "12345"; 
     
-    // Variável para saber em qual tela estamos e não atualizar coisas na hora errada
     let telaAtual = "menu"; 
 
     function getHoraAtual() {
@@ -401,43 +519,43 @@
             solicitacoes.push({ ...documento.data(), docId: documento.id });
         });
         
-        atualizarBotoesMenu(); // Checa se deve mostrar o botão "Ver status"
+        atualizarBotoesMenu(); 
 
         if (telaAtual === "gestao") atualizarTelasGestao();
         if (telaAtual === "status") renderizarTelaStatus();
     });
 
-    // ================= CONTROLES DO MENU HAMBÚRGUER =================
-    
     window.toggleMenu = function() {
         document.getElementById('dropdown-menu').classList.toggle('escondido');
     }
 
     window.mostrarAjuda = function() {
-        alert("SisPort - Ajuda\n\n- Para solicitar saída, clique em 'Fazer Nova Solicitação'.\n- Para acompanhar seu pedido, clique em 'Ver Status'.\n- Gestores e RH devem acessar 'Login de Administrador' pelo menu superior esquerdo para aprovar e verificar o painel.");
+        alert("SisPort - Central de Ajuda\n\n• Para solicitar saída, clique em 'Fazer Nova Solicitação'.\n• Para acompanhar seu pedido, clique em 'Ver Status'.\n• Gestores e RH devem acessar 'Login de Administrador' no menu (☰) superior para gerenciar o painel.");
     }
 
     window.abrirMenuLogin = function() {
         document.getElementById('dropdown-menu').classList.add('escondido');
         abrirLogin();
     }
-
-
-    // ================= NAVEGAÇÃO DE TELAS =================
     
     function esconderTudo() {
-        document.getElementById('dropdown-menu').classList.add('escondido'); // Garante que o menu hambúrguer fecha
         document.getElementById('tela-menu').classList.add('escondido');
         document.getElementById('tela-formulario').classList.add('escondido');
         document.getElementById('tela-status').classList.add('escondido');
         document.getElementById('tela-login').classList.add('escondido');
         document.querySelectorAll('.gestao-painel').forEach(p => p.classList.add('escondido'));
+        
+        document.getElementById('dropdown-menu').classList.add('escondido');
+        document.getElementById('menu-hamburguer').classList.add('escondido');
     }
 
     window.voltarMenu = function() {
         esconderTudo();
         telaAtual = "menu";
+        
         document.getElementById('tela-menu').classList.remove('escondido');
+        document.getElementById('menu-hamburguer').classList.remove('escondido');
+        
         document.getElementById('senha').value = ''; 
         atualizarBotoesMenu();
     }
@@ -453,7 +571,6 @@
         telaAtual = "formulario";
         document.getElementById('tela-formulario').classList.remove('escondido');
         
-        // Reseta o campo 'Outro' sempre que abrir
         document.getElementById('motivo').value = 'Consulta Médica';
         checarMotivoOutro();
     }
@@ -473,8 +590,6 @@
             document.getElementById('btn-ver-status').classList.add('escondido');
         }
     }
-
-    // ================= SISTEMA DE LOGIN (GESTOR) =================
     
     window.fazerLogin = function() {
         const senhaDigitada = document.getElementById('senha').value;
@@ -487,8 +602,6 @@
             alert("Senha incorreta! Tente novamente.");
         }
     };
-
-    // ================= SISTEMA DO COLABORADOR =================
 
     window.checarMotivoOutro = function() {
         const motivo = document.getElementById('motivo').value;
@@ -509,7 +622,6 @@
             return;
         }
 
-        // Puxa o texto se a opção for "Outro"
         if (motivo === 'Outro') {
             motivo = document.getElementById('motivo-outro').value.trim();
             if (!motivo) {
@@ -530,13 +642,11 @@
         };
 
         const docRef = await addDoc(colRef, novaSolicitacao);
-        
-        // Só substitui a memória do celular DEPOIS de enviar com sucesso
         localStorage.setItem("minhaSolicitacaoId", docRef.id);
         
         document.getElementById('nome').value = ''; 
         document.getElementById('motivo-outro').value = ''; 
-        abrirStatus(); // Vai direto ver o pedido
+        abrirStatus(); 
     };
 
     function renderizarTelaStatus() {
@@ -553,14 +663,14 @@
                     minhaSol.status === 'APROVADO' ? 'status-aprovado' : 'status-ausente';
 
                 let motivoRejeicao = minhaSol.status === 'REJEITADO' 
-                    ? `<br><br><span style="color: red;"><strong>Motivo da Recusa:</strong><br>${minhaSol.motivoRejeicao}</span>` 
+                    ? `<div style="margin-top: 15px; padding: 10px; background: var(--danger-bg); border-radius: 8px;"><strong style="color: var(--danger-text);">Motivo da Recusa:</strong><br><span style="color: var(--danger-text);">${minhaSol.motivoRejeicao}</span></div>` 
                     : '';
 
                 detalhesStatus.innerHTML = `
-                    <h3>Olá, ${minhaSol.nome}</h3>
-                    <p style="margin-top: 5px; color: #666;">Motivo: ${minhaSol.motivo}</p>
-                    <p style="margin-top: 15px;">Sua solicitação está:</p>
-                    <div style="font-size: 1.5em; margin: 15px 0; display: inline-block;" class="status ${classeStatus}">
+                    <h3 style="font-size: 1.4em; color: var(--text-main);">Olá, ${minhaSol.nome}</h3>
+                    <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.95em;">Motivo: ${minhaSol.motivo}</p>
+                    <p style="margin-top: 20px; font-weight: 500;">Status do Pedido:</p>
+                    <div style="font-size: 1.2em; margin: 10px 0; padding: 8px 16px;" class="status ${classeStatus}">
                         ${minhaSol.status}
                     </div>
                     ${motivoRejeicao}
@@ -570,8 +680,6 @@
             }
         }
     }
-
-    // ================= FUNÇÕES DO GESTOR =================
     
     window.avaliar = async function(docId, acao) {
         const docRef = doc(db, "solicitacoes", docId);
@@ -597,13 +705,11 @@
         }
     };
 
-    // ================= ATUALIZAÇÃO DA TELA (EXPANDIDA COM FILTROS) =================
     window.atualizarTelasGestao = function() {
         const listaRh = document.getElementById('lista-rh');
         const listaPortaria = document.getElementById('lista-portaria');
         const listaHistorico = document.getElementById('lista-historico');
 
-        // Pega valores dos filtros no painel de relatórios
         const termoNome = document.getElementById('filtro-nome') ? document.getElementById('filtro-nome').value.toLowerCase() : '';
         const termoStatus = document.getElementById('filtro-status') ? document.getElementById('filtro-status').value : '';
 
@@ -615,17 +721,18 @@
 
         const solicitacoesReversas = [...solicitacoes].reverse();
 
-        // 1. Gera Blocos RH e Portaria (Não são afetados pelo filtro visual da tabela final)
         solicitacoesReversas.forEach(s => {
             if (s.status === 'PENDENTE') {
                 rhVazio = false;
                 listaRh.innerHTML += `
                     <div class="card-item">
-                        <strong>${s.nome}</strong><br>
-                        Motivo: ${s.motivo}<br>
-                        <span class="status status-pendente">Aguardando Avaliação</span><br>
-                        <button class="btn-small btn-approve" onclick="avaliar('${s.docId}', 'aprovar')">Aprovar</button>
-                        <button class="btn-small btn-reject" onclick="avaliar('${s.docId}', 'rejeitar')">Rejeitar</button>
+                        <strong style="font-size: 1.05em; display: block; margin-bottom: 4px;">${s.nome}</strong>
+                        <span style="color: var(--text-muted); font-size: 0.9em;">${s.motivo}</span><br>
+                        <span class="status status-pendente" style="margin: 8px 0;">Aguardando Avaliação</span><br>
+                        <div style="display: flex; gap: 8px; margin-top: 5px;">
+                            <button class="btn-small btn-approve" onclick="avaliar('${s.docId}', 'aprovar')">Aprovar</button>
+                            <button class="btn-small btn-reject" onclick="avaliar('${s.docId}', 'rejeitar')">Rejeitar</button>
+                        </div>
                     </div>
                 `;
             }
@@ -634,26 +741,25 @@
                 portariaVazia = false;
                 let botoesPortaria = s.status === 'APROVADO' 
                     ? `<button class="btn-small btn-action" onclick="registrarPortaria('${s.docId}', 'saida')">Registrar Saída</button>`
-                    : `<button class="btn-small" style="background:#555; color:#fff;" onclick="registrarPortaria('${s.docId}', 'retorno')">Registrar Retorno</button>`;
+                    : `<button class="btn-small" style="background:#4B5563; color:#fff;" onclick="registrarPortaria('${s.docId}', 'retorno')">Registrar Retorno</button>`;
 
                 let statusClass = s.status === 'APROVADO' ? 'status-aprovado' : 'status-ausente';
                 let statusText = s.status === 'APROVADO' ? 'Liberado p/ Sair' : 'Fora da Empresa';
 
                 listaPortaria.innerHTML += `
                     <div class="card-item">
-                        <strong>${s.nome}</strong><br>
-                        <span class="status ${statusClass}">${statusText}</span><br>
+                        <strong style="font-size: 1.05em;">${s.nome}</strong><br>
+                        <span class="status ${statusClass}" style="margin: 8px 0;">${statusText}</span><br>
                         ${botoesPortaria}
                     </div>
                 `;
             }
         });
 
-        if (rhVazio) listaRh.innerHTML = '<p style="font-size: 0.9em; color: #666;">Nenhuma solicitação pendente.</p>';
-        if (portariaVazia) listaPortaria.innerHTML = '<p style="font-size: 0.9em; color: #666;">Aguardando liberações...</p>';
+        if (rhVazio) listaRh.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Nenhuma solicitação pendente.</p>';
+        if (portariaVazia) listaPortaria.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Nenhum colaborador em trânsito.</p>';
 
 
-        // 2. Histórico Dinâmico e Filtrado
         const solicitacoesFiltradas = solicitacoesReversas.filter(s => {
             const bateNome = s.nome.toLowerCase().includes(termoNome);
             const bateStatus = termoStatus === "" || s.status === termoStatus;
@@ -677,16 +783,19 @@
                         s.status === 'APROVADO' ? 'status-aprovado' : 'status-ausente';
 
                     let infoRejeicao = s.status === 'REJEITADO' 
-                        ? `<br><small style="color: var(--danger);"><strong>Motivo:</strong> ${s.motivoRejeicao}</small>` 
+                        ? `<div style="margin-top: 8px; padding: 6px 10px; background: var(--danger-bg); border-radius: 6px; font-size: 0.9em;"><strong style="color: var(--danger-text);">Recusado:</strong> <span style="color: var(--danger-text);">${s.motivoRejeicao}</span></div>` 
                         : '';
 
                     historicoHTML += `
                         <div class="card-item">
-                            <strong>${s.nome}</strong> <span class="status ${classeStatusHist}">${s.status}</span><br>
-                            <small style="color:#666;">
-                                Solicitado: ${s.horaSolicitada} 
-                                ${s.horaSaida ? '| Saída: ' + s.horaSaida : ''} 
-                                ${s.horaRetorno ? '| Retorno: ' + s.horaRetorno : ''}
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                                <strong style="font-size: 1.05em;">${s.nome}</strong> 
+                                <span class="status ${classeStatusHist}">${s.status}</span>
+                            </div>
+                            <small style="color: var(--text-muted); display: block; margin-top: 5px;">
+                                🕒 Solicitação: ${s.horaSolicitada} 
+                                ${s.horaSaida ? '<br>🚶 Saída: ' + s.horaSaida : ''} 
+                                ${s.horaRetorno ? '<br>🏠 Retorno: ' + s.horaRetorno : ''}
                             </small>
                             ${infoRejeicao}
                         </div>
@@ -695,7 +804,7 @@
             }
         });
 
-        listaHistorico.innerHTML = motivosUsados.length > 0 ? historicoHTML : '<p style="font-size: 0.9em; color: #666;">Sem resultados correspondentes na busca.</p>';
+        listaHistorico.innerHTML = motivosUsados.length > 0 ? historicoHTML : '<p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Sem resultados para esta busca.</p>';
     }
 </script>
 </body>
